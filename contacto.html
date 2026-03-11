@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | Fuego & Corte</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="page-background">
+    <!-- Navbar -->
+    <header class="navbar scrolled">
+        <div class="logo"><a href="index.html">Fuego & Corte</a></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="recetas.html">Recetas & Tips</a></li>
+                <li><a href="contacto.html" class="active">Contacto</a></li>
+                <li class="cart-nav-item"><a href="#" class="cart-toggle-btn">🛒 <span
+                            class="cart-count-badge">0</span></a></li>
+            </ul>
+        </nav>
+        <div class="menu-toggle">
+            <span></span><span></span><span></span>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header text-center"
+        style="background-image: linear-gradient(rgba(3,7,30,0.8), rgba(3,7,30,0.9)), url('assets/hero_grill_bg_1772677662424.png');">
+        <div class="container">
+            <h1 class="page-title fade-in-up">Hablemos de Asado</h1>
+            <p class="page-subtitle fade-in-up" style="transition-delay: 0.1s;">Estamos listos para asesorarte con tu
+                próximo evento o pedido especial.</p>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="contact-section-extended container">
+        <div class="contact-grid">
+
+            <!-- Contact Info & Map -->
+            <div class="contact-info fade-in-up">
+                <h2 class="section-title" style="font-size: 2rem;">Dónde Encontrarnos</h2>
+
+                <div class="info-blocks">
+                    <div class="info-block">
+                        <h4>📍 Nuestro Local</h4>
+                        <p id="global-contact-address">Av. de Mayo 1234, CABA, Argentina</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>🕒 Horario de Atención</h4>
+                        <p id="global-contact-hours">Lunes a Sábado: 09:00 a 20:00<br>Domingos: 09:00 a 14:00</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>📞 Teléfono / WhatsApp</h4>
+                        <p id="global-contact-phone">+54 11 4444-5555</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>✉️ Correo Electrónico</h4>
+                        <p id="global-contact-email">hola@fuegoycorte.com.ar</p>
+                    </div>
+                </div>
+
+                <!-- Fake Google Maps iframe for visual points -->
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13136.066914030613!2d-58.3934333!3d-34.6083072!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bccac1a27e3d17%3A0xffa572a1cd34faef!2sAvenida%20de%20Mayo%2C%20CABA!5e0!3m2!1ses-419!2sar!4v1689254045555!5m2!1ses-419!2sar"
+                        width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-card fade-in-up" style="transition-delay: 0.2s;">
+                <h2 class="section-title text-center" style="font-size: 2rem;">Envíanos un Mensaje</h2>
+                <form id="contactForm" class="contact-form">
+                    <div class="form-row">
+                        <div class="form-group flex-1">
+                            <label for="name">Nombre</label>
+                            <input type="text" id="name" required placeholder="Tu nombre">
+                        </div>
+                        <div class="form-group flex-1">
+                            <label for="phone">Teléfono (opcional)</label>
+                            <input type="tel" id="phone" placeholder="Cod. área + número">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico</label>
+                        <input type="email" id="email" required placeholder="tu@correo.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Asunto</label>
+                        <select id="subject" required>
+                            <option value="">Selecciona un motivo...</option>
+                            <option value="pedido">Pedido a domicilio</option>
+                            <option value="evento">Presupuesto para evento</option>
+                            <option value="consulta">Consulta de stock</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensaje</label>
+                        <textarea id="message" rows="5" required placeholder="¿En qué podemos ayudarte?"></textarea>
+                    </div>
+                    <button type="submit" class="btn primary-btn submit-btn w-100">Enviar Mensaje</button>
+                    <div id="formMessage" class="form-message"></div>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <div class="footer-logo">Fuego & Corte</div>
+            <p style="color: #888; font-size: 0.9rem; margin-top: 1rem;">&copy; 2026 Fuego & Corte.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div id="cartDrawer" class="cart-drawer">
+        <div class="cart-header">
+            <h2>Tu Pedido</h2>
+            <button id="cartCloseBtn" class="close-btn">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer">
+            <!-- Items injected via JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalPrice">$0</span>
+            </div>
+            <button id="checkoutBtn" class="btn primary-btn w-100">Completar Pedido por WhatsApp</button>
+        </div>
+    </div>
+    <div id="cartOverlay" class="cart-overlay"></div>
+
+    <script src="main.js?v=2.0"></script>
+</body>
+
+</html>

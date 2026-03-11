@@ -1,0 +1,16 @@
+- [x] [index.html](file:///C:/Users/david/.gemini/antigravity/brain/0f105e59-358c-4d46-9093-769ba572afb1/index.html) (Inicio remodelado)
+- [x] [productos.html](file:///C:/Users/david/.gemini/antigravity/brain/0f105e59-358c-4d46-9093-769ba572afb1/productos.html) (Filtros interactivos)
+- [x] [nosotros.html](file:///C:/Users/david/.gemini/antigravity/brain/0f105e59-358c-4d46-9093-769ba572afb1/nosotros.html) (Historia y galería masonry)
+- [x] [recetas.html](file:///C:/Users/david/.gemini/antigravity/brain/0f105e59-358c-4d46-9093-769ba572afb1/recetas.html) (Tips y recetas extra)
+- [x] [contacto.html](file:///C:/Users/david/.gemini/antigravity/brain/0f105e59-358c-4d46-9093-769ba572afb1/contacto.html) (Formulario ampliado y mapa)
+- [x] Actualizar [style.css](file:///C:/Users/david/.gemini/antigravity/brain/0f105e59-358c-4d46-9093-769ba572afb1/style.css) y [main.js](file:///C:/Users/david/.gemini/antigravity/brain/0f105e59-358c-4d46-9093-769ba572afb1/main.js) para soportar las nuevas páginas
+- [x] Implementar Carrito de Compras funcional con `localStorage` (Ícono, Drawer, Lógica)
+- [x] Ampliar catálogo a 30+ productos, con precios en COP, tarjetas más pequeñas y Modal de detalles
+- [x] Panel Administrativo ([admin.html](file:///C:/Users/david/.gemini/antigravity/brain/0f105e59-358c-4d46-9093-769ba572afb1/admin.html)) para gestionar productos con `localStorage`
+- [x] Ampliar Panel Administrativo para gestionar contenido de las demás páginas (Inicio, Nosotros, Contacto)
+- [x] Refactorizar HTMLs y [main.js](file:///C:/Users/david/.gemini/antigravity/brain/0f105e59-358c-4d46-9093-769ba572afb1/main.js) para inyectar contenido global por ID desde `localStorage`
+- [x] Implementar sistema de login básico (pantalla de ingreso) para el Panel Administrativo
+- [x] Implementar carga de imágenes (Uploads) en Admin convirtiendo a Base64
+- [x] Ampliar edición para todas las partes de Inicio (Features, Testimonios)
+- [x] Añadir panel de "Apariencia/Tema" para personalizar colores
+- [ ] Verification and refinement

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Historia | Fuego & Corte</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="page-background">
+    <!-- Navbar -->
+    <header class="navbar scrolled">
+        <div class="logo"><a href="index.html">Fuego & Corte</a></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="nosotros.html" class="active">Nosotros</a></li>
+                <li><a href="recetas.html">Recetas & Tips</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li class="cart-nav-item"><a href="#" class="cart-toggle-btn">🛒 <span
+                            class="cart-count-badge">0</span></a></li>
+            </ul>
+        </nav>
+        <div class="menu-toggle">
+            <span></span><span></span><span></span>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header text-center"
+        style="background-image: linear-gradient(rgba(3,7,30,0.8), rgba(3,7,30,0.9)), url('assets/hero_grill_bg_1772677662424.png');">
+        <div class="container">
+            <h1 class="page-title fade-in-up">Nuestra Historia</h1>
+            <p class="page-subtitle fade-in-up" style="transition-delay: 0.1s;">Más de 10 años encendiendo pasiones
+                alrededor de la parrilla.</p>
+        </div>
+    </div>
+
+    <!-- History Content -->
+    <section class="history-section container">
+        <div class="history-grid">
+            <div class="history-text fade-in-up">
+                <h2 class="section-title">El Origen del Fuego</h2>
+                <p id="global-about-p1">Todo comenzó en 2012, en el patio trasero de una casa en San Antonio de Areco.
+                    Lo que empezó como interminables asados de domingo entre amigos, se transformó en una búsqueda
+                    incansable por la perfección: el corte ideal, la temperatura justa, el tiempo exacto. Nuestros
+                    fundadores se asociaron con pequeños productores de la pampa húmeda, aquellos que aún creen en la
+                    cría extensiva y el respeto por el animal y la tierra.</p>
+                <p id="global-about-p2">Nuestra filosofía es simple: respeto por el producto. Creemos que un buen asado
+                    no es solo comida, es un ritual que une familias y crea recuerdos imborrables. No vendemos carne;
+                    vendemos el momento exacto en que el cuchillo corta la fibra perfecta, y el silencio en la mesa tras
+                    el primer bocado.</p>
+            </div>
+            <div class="history-image fade-in-up" style="transition-delay: 0.2s;">
+                <img src="assets/cold_meats_1772677706009.png" id="global-about-img" alt="Preparación en Fuego y Corte"
+                    class="styled-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Masonry Gallery -->
+    <section class="gallery-section glass-section">
+        <div class="container text-center">
+            <h2 class="section-title">Momentos</h2>
+            <p style="margin-bottom: 2rem;">La vida se mide en buenos asados compartidos.</p>
+
+            <div class="masonry-grid">
+                <div class="masonry-item fade-in-up"><img src="assets/premium_cuts_1772677675760.png" alt="Corte"></div>
+                <div class="masonry-item wide fade-in-up" style="transition-delay: 0.1s;"><img
+                        src="assets/hero_grill_bg_1772677662424.png" alt="Parrilla"></div>
+                <div class="masonry-item tall fade-in-up" style="transition-delay: 0.2s;"><img
+                        src="assets/chorizos_1772677853565.png" alt="Embutidos"></div>
+                <div class="masonry-item fade-in-up"><img src="assets/sauces_1772677886169.png" alt="Salsas"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">Fuego & Corte</div>
+            </div>
+            <div class="footer-col text-right">
+                <p>&copy; 2026 Fuego & Corte.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div id="cartDrawer" class="cart-drawer">
+        <div class="cart-header">
+            <h2>Tu Pedido</h2>
+            <button id="cartCloseBtn" class="close-btn">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer">
+            <!-- Items injected via JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalPrice">$0</span>
+            </div>
+            <button id="checkoutBtn" class="btn primary-btn w-100">Completar Pedido por WhatsApp</button>
+        </div>
+    </div>
+    <div id="cartOverlay" class="cart-overlay"></div>
+
+    <script src="main.js?v=2.0"></script>
+</body>
+
+</html>

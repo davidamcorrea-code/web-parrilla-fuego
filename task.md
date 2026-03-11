@@ -1,0 +1,16 @@
+- [x] `index.html` (Inicio remodelado)
+- [x] `productos.html` (Filtros interactivos)
+- [x] `nosotros.html` (Historia y galería masonry)
+- [x] `recetas.html` (Tips y recetas extra)
+- [x] `contacto.html` (Formulario ampliado y mapa)
+- [x] Actualizar `style.css` y `main.js` para soportar las nuevas páginas
+- [x] Implementar Carrito de Compras funcional con `localStorage` (Ícono, Drawer, Lógica)
+- [x] Ampliar catálogo a 30+ productos, con precios en COP, tarjetas más pequeñas y Modal de detalles
+- [x] Panel Administrativo (`admin.html`) para gestionar productos con `localStorage`
+- [x] Ampliar Panel Administrativo para gestionar contenido de las demás páginas (Inicio, Nosotros, Contacto)
+- [x] Refactorizar HTMLs y `main.js` para inyectar contenido global por ID desde `localStorage`
+- [x] Implementar sistema de login básico (pantalla de ingreso) para el Panel Administrativo
+- [x] Implementar carga de imágenes (Uploads) en Admin convirtiendo a Base64
+- [x] Ampliar edición para todas las partes de Inicio (Features, Testimonios)
+- [x] Añadir panel de "Apariencia/Tema" para personalizar colores
+- [x] Verification and refinement

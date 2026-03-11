@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cocina KDS | Fuego & Corte</title>
+    <style>
+        :root { --dark: #111; --red: #8B0000; --text: #fff; --wood: #d4a373; }
+        body { background: var(--dark); color: var(--text); font-family: sans-serif; margin: 0; display:flex; flex-direction:column; height: 100vh;}
+        header { background: #000; padding: 15px; border-bottom: 2px solid var(--red); display:flex; justify-content:space-between; align-items:center; }
+        .back-btn { background: none; border: 1px solid var(--wood); color: var(--wood); padding: 5px 15px; cursor: pointer; border-radius: 4px; }
+        
+        .kds-container { padding: 20px; flex: 1; overflow-x: auto; white-space: nowrap; display: flex; gap: 20px; }
+        
+        /* Tickets */
+        .ticket {
+            background: #222; border-top: 5px solid var(--red);
+            min-width: 300px; max-width: 300px; border-radius: 8px;
+            display: inline-block; vertical-align: top; white-space: normal;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+        .ticket-header { background: #1a1a1a; padding: 15px; border-bottom: 1px dotted #555; text-align: center;}
+        .ticket-header h2 { margin: 0; color: var(--wood); font-size: 1.8rem; }
+        .ticket-header p { margin: 5px 0 0 0; color: #888; font-size: 0.9rem; }
+        
+        .ticket-body { padding: 15px; min-height: 200px; }
+        .ticket-item { display:flex; justify-content:space-between; padding: 10px 0; border-bottom: 1px solid #333; font-size: 1.1rem;}
+        .ticket-item-silla { background: #444; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem; margin-right: 10px; }
+        
+        .ticket-footer { padding: 15px; text-align: center; border-top: 1px dotted #555; }
+        .btn-ready { background: #28a745; color: white; border: none; padding: 15px; width: 100%; font-size: 1.2rem; font-weight: bold; border-radius: 4px; cursor: pointer; }
+        
+    </style>
+</head>
+<body>
+    <header>
+        <h2>FUEGO & CORTE - Pantalla de Cocina (KDS)</h2>
+        <div style="display:flex; gap: 10px; align-items:center;">
+             <span id="clock" style="color:var(--wood);font-size:1.2rem; font-weight:bold;"></span>
+             <button class="back-btn" onclick="window.location.href='admin.html'">← Salir</button>
+        </div>
+    </header>
+
+    <div class="kds-container" id="kdsGrid">
+        <!-- Tickets go here -->
+    </div>
+
+    <script src="cocina.js"></script>
+</body>
+</html>

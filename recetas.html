@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recetas & Tips | Fuego & Corte</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="page-background">
+    <!-- Navbar -->
+    <header class="navbar scrolled">
+        <div class="logo"><a href="index.html">Fuego & Corte</a></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="recetas.html" class="active">Recetas & Tips</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li class="cart-nav-item"><a href="#" class="cart-toggle-btn">🛒 <span
+                            class="cart-count-badge">0</span></a></li>
+            </ul>
+        </nav>
+        <div class="menu-toggle">
+            <span></span><span></span><span></span>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header text-center">
+        <div class="container">
+            <h1 class="page-title fade-in-up">Manual del Buen Asador</h1>
+            <p class="page-subtitle fade-in-up" style="transition-delay: 0.1s;">Técnicas, tiempos y secretos para
+                sacarle el máximo provecho a nuestros cortes.</p>
+        </div>
+    </div>
+
+    <!-- Tips Section -->
+    <section class="tips-section container">
+        <div class="tips-grid">
+            <!-- Tip 1 -->
+            <article class="tip-card fade-in-up">
+                <div class="tip-img" style="background-image: url('assets/premium_cuts_1772677675760.png');"></div>
+                <div class="tip-content">
+                    <span class="tip-tag">Técnica</span>
+                    <h3>El Secreto del Asado de Tira</h3>
+                    <p>El asado de tira es el rey del fuego lento. Te explicamos cómo lograr que el hueso se desprenda
+                        solo de la carne mientras mantienes el máximo sabor del marmoleo. La clave: fuego corona por 2
+                        horas.</p>
+                    <a href="#" class="btn text-btn">Leer Guía Completa</a>
+                </div>
+            </article>
+
+            <!-- Tip 2 -->
+            <article class="tip-card fade-in-up" style="transition-delay: 0.1s;">
+                <div class="tip-img" style="background-image: url('assets/sauces_1772677886169.png');"></div>
+                <div class="tip-content">
+                    <span class="tip-tag">Receta</span>
+                    <h3>Chimichurri Auténtico (Receta de Abuela)</h3>
+                    <p>1 parte de vinagre, 3 de aceite, orégano frotado, ají molido y ajo picadísimo. Pero el secreto
+                        está en el "chimichurreo" previo y en dejarlo estacionar al menos 48 horas en lugar oscuro.</p>
+                    <a href="#" class="btn text-btn">Ver Proporciones Exactas</a>
+                </div>
+            </article>
+
+            <!-- Tip 3 -->
+            <article class="tip-card fade-in-up" style="transition-delay: 0.2s;">
+                <div class="tip-img" style="background-image: url('assets/chorizos_1772677853565.png');"></div>
+                <div class="tip-content">
+                    <span class="tip-tag">Tiempos</span>
+                    <h3>¿Cuándo dar vuelta las achuras?</h3>
+                    <p>El error más común es el exceso de manipulación. Los chinchulines, el chorizo y la morcilla
+                        tienen su propio reloj. Aprende a leer el sudor del corte para saber el momento exacto de usar
+                        las pinzas (¡no el tenedor!).</p>
+                    <a href="#" class="btn text-btn">Ver Tabla de Tiempos</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <div class="footer-logo">Fuego & Corte</div>
+            <p style="color: #888; font-size: 0.9rem; margin-top: 1rem;">&copy; 2026 Fuego & Corte.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div id="cartDrawer" class="cart-drawer">
+        <div class="cart-header">
+            <h2>Tu Pedido</h2>
+            <button id="cartCloseBtn" class="close-btn">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer">
+            <!-- Items injected via JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalPrice">$0</span>
+            </div>
+            <button id="checkoutBtn" class="btn primary-btn w-100">Completar Pedido por WhatsApp</button>
+        </div>
+    </div>
+    <div id="cartOverlay" class="cart-overlay"></div>
+
+    <script src="main.js?v=2.0"></script>
+</body>
+
+</html>

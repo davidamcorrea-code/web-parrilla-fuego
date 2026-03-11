@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administrador - Fuego & Corte</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital@0;1&family=Montserrat:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="admin-body">
+
+    <!-- Login Overlay -->
+    <div id="adminLoginOverlay" class="login-overlay">
+        <div class="login-box fade-in-up visible">
+            <h2 style="color:var(--wood-light); margin-bottom: 2rem;">Acceso Restringido</h2>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label>Usuario</label>
+                    <input type="text" id="loginUser" required
+                        style="width:100%; padding:0.8rem; background:var(--dark-bg); color:white; border:1px solid rgba(255,255,255,0.1); border-radius:4px;">
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="loginPass" required
+                        style="width:100%; padding:0.8rem; background:var(--dark-bg); color:white; border:1px solid rgba(255,255,255,0.1); border-radius:4px;">
+                </div>
+                <p id="loginErrorMsg"
+                    style="color:var(--primary-red); display:none; font-size: 0.9rem; margin-top:0.5rem;">Credenciales
+                    incorrectas.</p>
+                <button type="submit" class="btn primary-btn w-100" style="margin-top:2rem;">Ingresar al Panel</button>
+            </form>
+            <a href="index.html" class="link-arrow" style="float:none; display:inline-block; margin-top:2rem;">Volver al
+                sitio</a>
+        </div>
+    </div>
+
+    <!-- Main Admin Container (Hidden by default until logged in) -->
+    <div id="adminMainContainer" class="admin-container fade-in-up" style="display: none;">
+        <header class="admin-header" style="flex-wrap: wrap; gap: 1rem;">
+            <h2>Panel de Administrador</h2>
+            <div class="admin-nav" style="display: flex; gap: 0.5rem; flex-wrap: wrap; flex: 1; margin-left: 2rem;">
+                <button class="btn primary-btn tab-btn active" data-tab="tab-products">Productos</button>
+                <button class="btn secondary-btn tab-btn" data-tab="tab-analytics">📊 Estadísticas</button>
+                <a href="mesero.html" class="btn secondary-btn" style="background:#8B0000; color:white; text-decoration:none;">📱 POS Meseros</a>
+                <a href="cocina.html" class="btn secondary-btn" style="background:#555; color:white; text-decoration:none;">🍳 KDS Cocina</a>
+                
+                <button class="btn secondary-btn tab-btn" data-tab="tab-clients">👥 Clientes</button>
+                <button class="btn secondary-btn tab-btn" data-tab="tab-suppliers">🚚 Proveedores</button>
+                <button class="btn secondary-btn tab-btn" data-tab="tab-purchases">📦 Ingresos (Bodega)</button>
+                <button class="btn secondary-btn tab-btn" data-tab="tab-sales">💰 Ventas Realizadas</button>
+                <button class="btn secondary-btn tab-btn" data-tab="tab-home">Inicio</button>
+
+                <button class="btn secondary-btn tab-btn" data-tab="tab-about">Nosotros</button>
+                <button class="btn secondary-btn tab-btn" data-tab="tab-contact">Contacto</button>
+                <button class="btn secondary-btn tab-btn" data-tab="tab-appearance"
+                    style="background-color:#c8102e; color:white; border:none;">🎨 Apariencia</button>
+            </div>
+            <div style="display:flex; gap:1rem;">
+                <a href="index.html" class="btn secondary-btn" style="background:var(--black);">Volver a la Tienda</a>
+                <button id="logoutBtn" class="btn primary-btn">Cerrar Sesión</button>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <!-- TAB PRODUCTS -->
+            <div id="tab-products" class="tab-content active"
+                style="display: grid; grid-template-columns: 1fr; gap: 2rem; width: 100%;">
+
+                <!-- Add Product Form -->
+                <section class="admin-panel add-product-panel">
+                    <h3>Agregar / Editar Producto</h3>
+                    <form id="adminForm" class="admin-form">
+                        <input type="hidden" id="adminProdId">
+
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label>Nombre del Producto *</label>
+                                <input type="text" id="adminName" required>
+                            </div>
+                            <div class="form-group flex-1">
+                                <label>Precio (COP) *</label>
+                                <input type="number" id="adminPrice" required>
+                            </div>
+                            <div class="form-group flex-1">
+                                <label>Categoría *</label>
+                                <select id="adminCategory" required>
+                                    <option value="cortes">Cortes Vacunos</option>
+                                    <option value="cerdo">Cerdo y Aves</option>
+                                    <option value="embutidos">Embutidos y Achuras</option>
+                                    <option value="salsas">Salsas y Adobos</option>
+                                    <option value="complementos">Complementos</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label>Descripción Corta *</label>
+                                <input type="text" id="adminDesc" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label>Ideal para (Cocción)</label>
+                                <input type="text" id="adminIdeal">
+                            </div>
+                            <div class="form-group flex-1">
+                                <label>Presentación</label>
+                                <input type="text" id="adminPres">
+                            </div>
+                            <div class="form-group flex-1">
+                                <label>Imagen del Producto</label>
+                                <input type="file" id="adminImgFile" accept="image/*"
+                                    style="width:100%; padding:0.4rem; background:rgba(0,0,0,0.5); color:white; border:1px solid rgba(255,255,255,0.1); border-radius:4px;">
+                                <input type="hidden" id="adminImgBase64">
+                                <small style="color:var(--text-muted); display:block; margin-top:5px;">Sube un archivo
+                                    JPG/PNG. O dejar vacío para mantener la actual.</small>
+                            </div>
+                        </div>
+
+                        <div class="admin-actions">
+                            <button type="submit" class="btn primary-btn" id="saveBtn">Guardar Producto</button>
+                            <button type="button" class="btn secondary-btn" id="cancelEditBtn"
+                                style="display:none;">Cancelar Edición</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Product Table -->
+                <section class="admin-panel table-panel">
+                    <div class="table-header">
+                        <h3>Inventario Actual (<span id="totalProducts">0</span>)</h3>
+                        <a href="http://localhost:8080/api/export/Productos" class="btn secondary-btn" style="background:#28a745; color:white; border:none; text-decoration:none;">📥 Descargar Inventario Excel</a>
+                        <button class="btn secondary-btn" id="resetDBBtn"
+                            style="background-color: var(--black);">Restablecer Base de Datos Original</button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Imagen</th>
+                                    <th>Nombre</th>
+                                    <th>Categoría</th>
+                                    <th>Precio</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminTableBody">
+                                <!-- Rows injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            
+            <!-- TAB: Clientes -->
+            <div id="tab-clients" class="tab-content" style="display: none; width: 100%;">
+                <section class="admin-panel">
+                    <h2>Gestión de Clientes</h2>
+                    <a href="http://localhost:8080/api/export/Clientes" class="btn secondary-btn" style="background:#28a745; color:white; border:none; margin-bottom:1rem; display:inline-block; text-decoration:none;">📥 Descargar Clientes Excel</a>
+                    <form id="clientForm" class="admin-form mb-2">
+                        <input type="hidden" id="clientId">
+                        <div class="form-group">
+                            <label>Nombre del Cliente</label>
+                            <input type="text" id="clientName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono</label>
+                            <input type="text" id="clientPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="clientEmail">
+                        </div>
+                        <div class="form-actions mt-2">
+                            <button type="submit" class="btn primary-btn add-btn" id="saveClientBtn">Guardar Cliente</button>
+                        </div>
+                    </form>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Teléfono</th>
+                                    <th>Email</th>
+                                    <th>Ajustes</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clientsTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- TAB: Proveedores -->
+            <div id="tab-suppliers" class="tab-content" style="display: none; width: 100%;">
+                <section class="admin-panel">
+                    <h2>Gestión de Proveedores</h2>
+                    <a href="http://localhost:8080/api/export/Proveedores" class="btn secondary-btn" style="background:#28a745; color:white; border:none; margin-bottom:1rem; display:inline-block; text-decoration:none;">📥 Descargar Proveedores Excel</a>
+                    <form id="supplierForm" class="admin-form mb-2">
+                        <input type="hidden" id="supplierId">
+                        <div class="form-group">
+                            <label>Nombre Comercial</label>
+                            <input type="text" id="suppName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono</label>
+                            <input type="text" id="suppPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="suppEmail">
+                        </div>
+                        <div class="form-group">
+                            <label>Dirección</label>
+                            <input type="text" id="suppDir">
+                        </div>
+                        <div class="form-actions mt-2">
+                            <button type="submit" class="btn primary-btn add-btn" id="saveSuppBtn">Guardar Proveedor</button>
+                        </div>
+                    </form>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Teléfono</th>
+                                    <th>Dirección</th>
+                                    <th>Ajustes</th>
+                                </tr>
+                            </thead>
+                            <tbody id="suppliersTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            
+            <!-- TAB: Ingresos -->
+            <div id="tab-purchases" class="tab-content" style="display: none; width: 100%;">
+                <section class="admin-panel">
+                    <h2>Gestión de Ingresos (Compras a Bodega)</h2>
+                    <p style="color:var(--text-muted); margin-bottom: 1rem;">Registra las compras a tus proveedores. El stock se sumará automáticamente al inventario actual.</p>
+                    
+                    <form id="purchaseForm" class="admin-form mb-2">
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label>Producto Ingresado</label>
+                                <select id="purchProduct" required>
+                                    <option value="">Seleccione Producto...</option>
+                                    <!-- Options injected via JS -->
+                                </select>
+                            </div>
+                            <div class="form-group flex-1">
+                                <label>Proveedor (Opcional)</label>
+                                <select id="purchSupplier">
+                                    <option value="">Ninguno / Particular</option>
+                                    <!-- Options injected via JS -->
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label>Unidades Ingresadas / Kilos</label>
+                                <input type="number" id="purchQty" min="1" required>
+                            </div>
+                            <div class="form-group flex-1">
+                                <label>Costo Total Pagado (COP)</label>
+                                <input type="number" id="purchCost" min="0" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions mt-2">
+                            <button type="submit" class="btn primary-btn add-btn" id="savePurchBtn">Guardar Ingreso a Bodega</button>
+                        </div>
+                    </form>
+                    
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Fecha</th>
+                                    <th>Producto</th>
+                                    <th>Cantidad</th>
+                                    <th>Proveedor</th>
+                                    <th>Costo</th>
+                                </tr>
+                            </thead>
+                            <tbody id="purchasesTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- TAB: Ventas -->
+
+            <div id="tab-sales" class="tab-content" style="display: none; width: 100%;">
+                <section class="admin-panel">
+                    <h2>Historial de Ventas</h2>
+                    <a href="http://localhost:8080/api/export/Ventas" class="btn secondary-btn" style="background:#28a745; color:white; border:none; margin-bottom:1rem; display:inline-block; text-decoration:none;">📥 Descargar Ventas Excel</a>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Orden #</th>
+                                    <th>Fecha de Venta</th>
+                                    <th>Nombre del Producto</th>
+                                    <th>Cant.</th>
+                                    <th>Precio Unitario</th>
+                                    <th>Total (Línea)</th>
+                                    <th>Total Transacción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="salesTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- TAB HOME -->
+
+            <div id="tab-home" class="tab-content" style="display: none; width: 100%;">
+                <section class="admin-panel">
+                    <h3>Inicio (Hero Section)</h3>
+                    <form id="homeForm" class="admin-form">
+                        <!-- Hero Section -->
+                        <div class="form-group">
+                            <label>Imagen de Fondo (Hero)</label>
+                            <input type="file" id="gc-homeBgFile" accept="image/*"
+                                style="width:100%; padding:0.4rem; background:rgba(0,0,0,0.5); color:white; border:1px solid rgba(255,255,255,0.1); border-radius:4px;">
+                            <input type="hidden" id="gc-homeBgBase64">
+                            <small style="color:var(--text-muted); display:block; margin-top:5px;">Sube un archivo
+                                JPG/PNG. Dejar vacío para mantener la actual.</small>
+                        </div>
+                        <div class="form-group">
+                            <label>Subtítulo Superior</label>
+                            <input type="text" id="gc-homeSubtitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Título Principal</label>
+                            <input type="text" id="gc-homeTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Párrafo Principal</label>
+                            <textarea id="gc-homeText" rows="3"
+                                style="width:100%; padding:0.8rem; background:rgba(0,0,0,0.5); color:white; border:1px solid rgba(255,255,255,0.1); border-radius:4px;"
+                                required></textarea>
+                        </div>
+
+                        <!-- Features Section -->
+                        <h4
+                            style="margin-top:2rem; margin-bottom:1rem; border-bottom:1px solid #333; padding-bottom:0.5rem;">
+                            Cualidades (Features)</h4>
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label>Cualidad 1 (Título)</label>
+                                <input type="text" id="gc-feat1Title" required>
+                            </div>
+                            <div class="form-group flex-1">
+                                <label>Cualidad 1 (Texto)</label>
+                                <input type="text" id="gc-feat1Text" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label>Cualidad 2 (Título)</label>
+                                <input type="text" id="gc-feat2Title" required>
+                            </div>
+                            <div class="form-group flex-1">
+                                <label>Cualidad 2 (Texto)</label>
+                                <input type="text" id="gc-feat2Text" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label>Cualidad 3 (Título)</label>
+                                <input type="text" id="gc-feat3Title" required>
+                            </div>
+                            <div class="form-group flex-1">
+                                <label>Cualidad 3 (Texto)</label>
+                                <input type="text" id="gc-feat3Text" required>
+                            </div>
+                        </div>
+
+                        <!-- Testimonials -->
+                        <h4
+                            style="margin-top:2rem; margin-bottom:1rem; border-bottom:1px solid #333; padding-bottom:0.5rem;">
+                            Testimonio Principal</h4>
+                        <div class="form-group">
+                            <label>Cita / Testimonio</label>
+                            <textarea id="gc-testQuote" rows="2"
+                                style="width:100%; padding:0.8rem; background:rgba(0,0,0,0.5); color:white; border:1px solid rgba(255,255,255,0.1); border-radius:4px;"
+                                required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Autor</label>
+                            <input type="text" id="gc-testAuthor" required>
+                        </div>
+
+                        <button type="submit" class="btn primary-btn" style="margin-top:2rem; width:100%;">Guardar
+                            Cambios de Inicio</button>
+                    </form>
+                </section>
+            </div>
+
+            <!-- TAB ABOUT -->
+            <div id="tab-about" class="tab-content" style="display: none; width: 100%;">
+                <section class="admin-panel">
+                    <h3>Textos e Imagen de Nosotros</h3>
+                    <form id="aboutForm" class="admin-form">
+                        <div class="form-group">
+                            <label>Imagen de Sección</label>
+                            <input type="file" id="gc-aboutImgFile" accept="image/*"
+                                style="width:100%; padding:0.4rem; background:rgba(0,0,0,0.5); color:white; border:1px solid rgba(255,255,255,0.1); border-radius:4px;">
+                            <input type="hidden" id="gc-aboutImgBase64">
+                            <small style="color:var(--text-muted); display:block; margin-top:5px;">Sube un archivo
+                                JPG/PNG. Dejar vacío para mantener la actual.</small>
+                        </div>
+                        <div class="form-group">
+                            <label>Nuestra Historia (Párrafo 1)</label>
+                            <textarea id="gc-aboutP1" rows="5"
+                                style="width:100%; padding:0.8rem; background:rgba(0,0,0,0.5); color:white; border:1px solid rgba(255,255,255,0.1); border-radius:4px;"
+                                required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Nuestra Filosofía (Párrafo 2)</label>
+                            <textarea id="gc-aboutP2" rows="5"
+                                style="width:100%; padding:0.8rem; background:rgba(0,0,0,0.5); color:white; border:1px solid rgba(255,255,255,0.1); border-radius:4px;"
+                                required></textarea>
+                        </div>
+                        <button type="submit" class="btn primary-btn" style="margin-top:1rem;">Guardar Cambios de
+                            Nosotros</button>
+                    </form>
+                </section>
+            </div>
+
+            <!-- TAB CONTACT -->
+            <div id="tab-contact" class="tab-content" style="display: none; width: 100%;">
+                <section class="admin-panel">
+                    <h3>Información de Contacto</h3>
+                    <form id="contactFormAdmin" class="admin-form">
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label>Email</label>
+                                <input type="text" id="gc-contactEmail" required>
+                            </div>
+                            <div class="form-group flex-1">
+                                <label>Teléfono (Para la web, no WhatsApp)</label>
+                                <input type="text" id="gc-contactPhone" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Dirección</label>
+                            <input type="text" id="gc-contactAddress" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Horario</label>
+                            <input type="text" id="gc-contactHours" placeholder="Ej: Lunes a Sábado: 8am - 8pm"
+                                required>
+                        </div>
+                        <button type="submit" class="btn primary-btn" style="margin-top:1rem;">Guardar Cambios de
+                            Contacto</button>
+                    </form>
+                </section>
+            </div>
+
+            <!-- TAB APPEARANCE -->
+            <div id="tab-appearance" class="tab-content" style="display: none; width: 100%;">
+                <section class="admin-panel">
+                    <h3>Personalización de Colores</h3>
+                    <p style="color:var(--text-muted); margin-bottom: 2rem;">Cambia los colores principales del sitio
+                        web. Los cambios se aplicarán globalmente en todas las páginas.</p>
+
+                    <form id="appearanceForm" class="admin-form">
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label>Color Primario (Rojo Botones / Detalles)</label>
+                                <input type="color" id="gc-colorRed" value="#8b0000"
+                                    style="width:100%; height:50px; cursor:pointer;">
+                            </div>
+                            <div class="form-group flex-1">
+                                <label>Color Secundario (Oro/Madera)</label>
+                                <input type="color" id="gc-colorWood" value="#d4af37"
+                                    style="width:100%; height:50px; cursor:pointer;">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label>Fondo Principal (Páginas oscuras)</label>
+                                <input type="color" id="gc-colorDarkBg" value="#050505"
+                                    style="width:100%; height:50px; cursor:pointer;">
+                            </div>
+                            <div class="form-group flex-1">
+                                <label>Fondo de Secciones (Gris Oscuro/Negro)</label>
+                                <input type="color" id="gc-colorBlack" value="#000000"
+                                    style="width:100%; height:50px; cursor:pointer;">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label>Color de Textos Principales</label>
+                                <input type="color" id="gc-colorTextLight" value="#f8f9fa"
+                                    style="width:100%; height:50px; cursor:pointer;">
+                            </div>
+                            <div class="form-group flex-1">
+                                <label>Color de Textos Secundarios (Deshabilitado)</label>
+                                <input type="color" id="gc-colorTextMuted" value="#aaaaaa"
+                                    style="width:100%; height:50px; cursor:pointer;">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn primary-btn" style="margin-top:1rem;">Guardar Temática de
+                            Colores</button>
+                        <button type="button" id="resetColorsBtn" class="btn secondary-btn"
+                            style="background:#000; margin-top:1rem; margin-left:1rem;">Volver a Colores
+                            Originales</button>
+                    </form>
+                </section>
+            </div>
+        
+            <!-- TAB: Estadísticas -->
+            <div id="tab-analytics" class="tab-content" style="display: none; width: 100%;">
+                <section class="admin-panel">
+                    <h2>Panel de Análisis e Inteligencia de Negocio</h2>
+                    <p style="color:var(--text-muted); margin-bottom: 2rem;">Métricas en tiempo real de tu restaurante.</p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                        <div style="background: #111; padding: 20px; border-radius: 8px; border: 1px solid #333;">
+                            <h3 style="color:var(--wood-light); text-align:center;">Ventas: Últimos Días</h3>
+                            <canvas id="salesChart" width="400" height="250"></canvas>
+                        </div>
+                        <div style="background: #111; padding: 20px; border-radius: 8px; border: 1px solid #333;">
+                            <h3 style="color:var(--wood-light); text-align:center;">Top 5: Productos Estrella</h3>
+                            <canvas id="topProductsChart" width="400" height="250"></canvas>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Hidden div so main.js doesn't crash expecting certain elements -->
+    <div style="display:none;" id="catalogGrid"></div>
+
+    <script src="main.js?v=2.0"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>

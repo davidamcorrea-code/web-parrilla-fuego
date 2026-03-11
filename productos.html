@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo | Fuego & Corte</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="page-background">
+    <!-- Navbar -->
+    <header class="navbar scrolled">
+        <div class="logo"><a href="index.html">Fuego & Corte</a></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html" class="active">Productos</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="recetas.html">Recetas & Tips</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li class="cart-nav-item"><a href="#" class="cart-toggle-btn">🛒 <span
+                            class="cart-count-badge">0</span></a></li>
+            </ul>
+        </nav>
+        <div class="menu-toggle">
+            <span></span><span></span><span></span>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header text-center">
+        <div class="container">
+            <h1 class="page-title fade-in-up">Nuestro Catálogo</h1>
+            <p class="page-subtitle fade-in-up" style="transition-delay: 0.1s;">Explora nuestra selección cuidada de
+                carnes premium y complementos artesanales.</p>
+        </div>
+    </div>
+
+    <!-- Products Catalog -->
+    <section class="catalog-section container">
+        <!-- Interactive Filters -->
+        <div class="filter-container fade-in-up" style="transition-delay: 0.2s;">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="cortes">Cortes Vacunos</button>
+            <button class="filter-btn" data-filter="cerdo">Cerdo y Aves</button>
+            <button class="filter-btn" data-filter="embutidos">Embutidos y Achuras</button>
+            <button class="filter-btn" data-filter="salsas">Salsas y Adobos</button>
+            <button class="filter-btn" data-filter="complementos">Complementos</button>
+        </div>
+
+        <!-- Catalog Grid (Populated by JS) -->
+        <div class="catalog-grid compact-grid" id="catalogGrid">
+            <!-- Items injected here -->
+        </div>
+    </section>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal-btn">&times;</button>
+            <div class="modal-body">
+                <div class="modal-image-col">
+                    <img id="modalImg" src="" alt="Producto">
+                </div>
+                <div class="modal-info-col">
+                    <span id="modalCategory" class="category-tag"></span>
+                    <h2 id="modalTitle">Nombre</h2>
+                    <p id="modalPrice" class="price"></p>
+                    <p id="modalDesc" class="modal-desc"></p>
+                    <div class="modal-features">
+                        <p><strong>Ideal para:</strong> <span id="modalIdeal"></span></p>
+                        <p><strong>Presentación:</strong> <span id="modalPres"></span></p>
+                    </div>
+                    <button id="modalAddBtn" class="btn primary-btn w-100">Añadir al Carrito</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">Fuego & Corte</div>
+                <p>Elevando el estándar del asado argentino.</p>
+            </div>
+            <div class="footer-col text-right">
+                <p>&copy; 2026 Fuego & Corte. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div id="cartDrawer" class="cart-drawer">
+        <div class="cart-header">
+            <h2>Tu Pedido</h2>
+            <button id="cartCloseBtn" class="close-btn">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer">
+            <!-- Items injected via JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalPrice">$0</span>
+            </div>
+            <button id="checkoutBtn" class="btn primary-btn w-100">Completar Pedido por WhatsApp</button>
+        </div>
+    </div>
+    <div id="cartOverlay" class="cart-overlay"></div>
+
+    <script src="main.js?v=2.0"></script>
+</body>
+
+</html>
